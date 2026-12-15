@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Wrath: Word Search Puzzle – free word search game for Android</title>
+<meta name="description" content="Word Wrath is a free word search puzzle game for Android. Endless Journey levels, 49 themed categories, a new daily puzzle, Time Mode, secret bonus words and cozy themes.">
+<link rel="canonical" href="https://jemo21.github.io/word-wrath/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Word Wrath: Word Search Puzzle">
+<meta property="og:description" content="Endless word search: 1000s of levels, 49 themes, daily puzzles and secret words. Free on Google Play.">
+<meta property="og:url" content="https://jemo21.github.io/word-wrath/">
+<meta property="og:image" content="https://jemo21.github.io/word-wrath/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Word Wrath: Word Search Puzzle","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://play.google.com/store/apps/details?id=com.jemoapps.wordwrath","author":{"@type":"Organization","name":"Jemo Apps"}}
+</script>
+<style>
+  :root{
+    --wood:#c8722f; --wood-dark:#6b3412; --ink:#2b1a10; --cream:#fff7ec; --paper:#fffdf9;
+    --muted:#6f5a4a; --line:#f0e2d2;
+    --purple:#8b5cf6; --pink:#ec4899; --sky:#22b8e8; --sun:#f5b800; --blue:#3b6cf6; --green:#3c9a5f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500}
+  a{color:#b5531a}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .display{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;letter-spacing:.5px}
+
+  /* Hero: the wooden table the game is played on */
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(255,217,160,.45),transparent 60%),
+      repeating-linear-gradient(0deg,rgba(90,42,12,.10) 0 2px,transparent 2px 7px),
+      linear-gradient(180deg,#da8b40,#c8722f 55%,#a65822)}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:rgba(74,33,8,.35)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .brand img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 16px rgba(60,25,5,.35)}
+  .brand span{font-weight:800;font-size:1rem;opacity:.92}
+  h1{margin:0;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;
+     text-shadow:0 3px 0 var(--wood-dark),0 6px 0 #4a2108,0 14px 22px rgba(40,15,0,.4)}
+  .tiles{display:flex;gap:8px;margin:18px 0 22px;flex-wrap:wrap}
+  .tile{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-family:"Lilita One",sans-serif;font-size:1.6rem;color:#fff;
+        box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 5px 10px rgba(50,20,0,.3)}
+  .t1{background:var(--purple)}.t2{background:var(--pink)}.t3{background:var(--sky)}.t4{background:var(--sun)}.t5{background:var(--blue)}
+  .lede{font-size:1.2rem;font-weight:700;max-width:30ch;margin:0 0 28px;color:#fff7ec;text-shadow:0 1px 4px rgba(60,25,5,.45)}
+  .cta{display:inline-flex;align-items:center;gap:12px;background:#1d1d1f;color:#fff;text-decoration:none;
+       padding:14px 24px 14px 20px;border-radius:14px;font-weight:800;font-size:1.05rem;box-shadow:0 8px 18px rgba(40,15,0,.35)}
+  .cta:hover{background:#000}
+  .cta svg{width:26px;height:26px}
+  .cta small{display:block;font-weight:700;font-size:.72rem;opacity:.75;letter-spacing:.4px;text-transform:uppercase;line-height:1.1}
+  .facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-weight:800;font-size:.95rem;color:#fff3df}
+  .phone{justify-self:center;width:min(300px,80vw);border-radius:38px;padding:12px;background:linear-gradient(160deg,#2c2838,#14121c);
+         box-shadow:0 30px 60px rgba(45,18,2,.5);transform:rotate(3deg)}
+  .phone img{border-radius:28px;aspect-ratio:1/2;object-fit:cover;object-position:top}
+
+  section{padding:72px 0}
+  h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 10px;color:var(--ink)}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:60ch;font-size:1.08rem}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;box-shadow:0 2px 0 var(--line)}
+  .card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px;
+             box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+  .card h3{margin:0 0 6px;font-size:1.12rem;font-weight:800}
+  .card p{margin:0;color:var(--muted);font-size:.98rem}
+
+  .shots{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
+  .strip figure{margin:0;flex:0 0 220px;scroll-snap-align:start}
+  .strip img{border-radius:18px;box-shadow:0 10px 24px rgba(80,40,10,.18);aspect-ratio:9/16;object-fit:cover}
+  .strip figcaption{font-weight:800;font-size:.92rem;margin-top:10px;text-align:center;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);font-family:"Lilita One",sans-serif;font-size:1.4rem;color:#fff;
+                width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px;background:var(--green);
+                box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+  .step h3{margin:0 0 4px;font-size:1.08rem;font-weight:800}
+  .step p{margin:0;color:var(--muted)}
+
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+  .faq summary{font-weight:800;cursor:pointer;font-size:1.05rem}
+  .faq details p{margin:10px 0 0;color:var(--muted)}
+
+  .contact{background:var(--ink);color:#f6e9da}
+  .contact h2{color:#fff}
+  .contact .sub{color:#d9c5b2}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .contact-grid div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}
+  .contact-grid h3{margin:0 0 6px;font-size:1rem;font-weight:800;color:#fff}
+  .contact-grid p{margin:0;color:#d9c5b2}
+  .contact a{color:#ffc78a}
+  footer{background:var(--ink);color:#a8917c;font-size:.9rem;border-top:1px solid rgba(255,255,255,.1)}
+  footer .wrap{padding:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:#d9c5b2}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:40px}
+    .phone{transform:none;width:min(260px,70vw)}
+    .features,.steps,.contact-grid{grid-template-columns:1fr}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="img/icon.png" alt="Word Wrath app icon" width="64" height="64"><span>by Jemo Apps</span></div>
+      <h1 class="display">Word Wrath</h1>
+      <div class="tiles" aria-hidden="true"><span class="tile t1">W</span><span class="tile t2">R</span><span class="tile t3">A</span><span class="tile t4">T</span><span class="tile t5">H</span></div>
+      <p class="lede">The word search puzzle that never runs out. Swipe to find hidden words, chase combos and keep your streak alive.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.jemoapps.wordwrath">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#fbbc04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285f4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4z"/><path fill="#ea4335" d="m13.8 12 3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0z"/></svg>
+        <span><small>Get it on</small>Google Play</span>
+      </a>
+      <div class="facts"><span>✓ Free to play</span><span>✓ Android</span><span>✓ No sign-up</span></div>
+    </div>
+    <div class="phone"><img src="img/hero-game.jpg" alt="Word Wrath gameplay: a 13 by 13 Journey level with found words highlighted" width="540" height="1080"></div>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="wrap">
+      <h2 class="display">Plenty to play, every day</h2>
+      <p class="sub">Start with relaxing 8×8 grids and work up to huge 13×13 Master boards. There is always another puzzle waiting.</p>
+      <div class="features">
+        <div class="card"><div class="ico" style="background:#ede4ff">🗺️</div><h3>Endless Journey</h3><p>Level 1, 2, 3… it never ends. Difficulty grows as you go, from Easy all the way to Master.</p></div>
+        <div class="card"><div class="ico" style="background:#ffe3f1">📚</div><h3>49 categories</h3><p>Animals, Space, Dinosaurs, Fantasy, Desserts, World Cities and many more themed word lists.</p></div>
+        <div class="card"><div class="ico" style="background:#dff4fc">📅</div><h3>Daily Challenge</h3><p>A fresh puzzle every day. Keep your streak going to earn bonus coins.</p></div>
+        <div class="card"><div class="ico" style="background:#fff3cc">⏱️</div><h3>Classic or Time Mode</h3><p>Relax with no timer, or race the clock for extra points when you want a challenge.</p></div>
+        <div class="card"><div class="ico" style="background:#e2e9ff">✨</div><h3>Secret bonus words</h3><p>Spot extra hidden words that aren't on the list to earn bonus coins.</p></div>
+        <div class="card"><div class="ico" style="background:#dff1e6">🏆</div><h3>Achievements &amp; challenges</h3><p>22 achievements to unlock, 3-star ratings, and challenge codes to send to friends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shots" id="screenshots">
+    <div class="wrap">
+      <h2 class="display">Take a look</h2>
+      <p class="sub">Five cozy themes: Light, Dark, Wooden, Forest and Ocean.</p>
+      <div class="strip">
+        <figure><img src="img/02-endless-journey.jpg" alt="Endless Journey level" loading="lazy" width="540" height="960"><figcaption>Endless Journey</figcaption></figure>
+        <figure><img src="img/01-find-hidden-words.jpg" alt="Swiping to find a hidden word" loading="lazy" width="540" height="960"><figcaption>Swipe to find words</figcaption></figure>
+        <figure><img src="img/06-categories.jpg" alt="Category list" loading="lazy" width="540" height="960"><figcaption>49 categories</figcaption></figure>
+        <figure><img src="img/07-daily-challenge.jpg" alt="Home screen with daily streak" loading="lazy" width="540" height="960"><figcaption>Daily Challenge</figcaption></figure>
+        <figure><img src="img/05-bonus-words.jpg" alt="Bonus word found" loading="lazy" width="540" height="960"><figcaption>Bonus words</figcaption></figure>
+        <figure><img src="img/03-beat-the-clock.jpg" alt="Time Mode" loading="lazy" width="540" height="960"><figcaption>Time Mode</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to-play">
+    <div class="wrap">
+      <h2 class="display">How to play</h2>
+      <p class="sub">Easy to learn, hard to put down.</p>
+      <div class="steps">
+        <div class="step"><h3>Pick a level</h3><p>Continue your Journey, choose a category, or play today's Daily Challenge.</p></div>
+        <div class="step"><h3>Swipe the letters</h3><p>Drag across the grid to trace a word. Words hide across, down, diagonally and sometimes backwards.</p></div>
+        <div class="step"><h3>Find them all</h3><p>Clear the list to win stars. Stuck? Use a hint to light up a letter or a whole word.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2 class="display">Questions</h2>
+      <p class="sub">The short answers.</p>
+      <details><summary>Is Word Wrath free?</summary><p>Yes. The game is free to download and play. It shows ads, and there are no in-app purchases.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. There is no sign-up or login. Your progress, coins and achievements are saved on your device.</p></details>
+      <details><summary>Will I lose my progress if I uninstall?</summary><p>Yes. Progress is stored only on your device, so uninstalling the app or clearing its data resets it.</p></details>
+      <details><summary>What devices does it run on?</summary><p>Android phones and tablets, through Google Play.</p></details>
+      <details><summary>What data does the app collect?</summary><p>Word Wrath doesn't ask for your name, email, contacts or location. Ads are provided by Google AdMob. See the <a href="privacy-policy.html">Privacy Policy</a> for details.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="display">Get in touch</h2>
+      <p class="sub">Found a bug, have an idea for a new category, or just want to say hello? We read every message.</p>
+      <div class="contact-grid">
+        <div><h3>Email</h3><p><a href="mailto:jemo.code@gmail.com?subject=Word%20Wrath">jemo.code@gmail.com</a></p></div>
+        <div><h3>Rate &amp; review</h3><p>Enjoying the game? A <a href="https://play.google.com/store/apps/details?id=com.jemoapps.wordwrath&amp;showAllReviews=true">review on Google Play</a> helps a lot.</p></div>
+        <div><h3>Privacy</h3><p>Read how we handle data in our <a href="privacy-policy.html">Privacy Policy</a>.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jemo Apps · <a href="../">More apps</a></span>
+    <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
+  </div>
+</footer>
+
+</body>
+</html>

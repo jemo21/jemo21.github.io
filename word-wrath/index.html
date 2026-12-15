@@ -46,6 +46,7 @@
   .brand span{font-weight:800;font-size:1rem;opacity:.92}
   h1{margin:0;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;
      text-shadow:0 3px 0 var(--wood-dark),0 6px 0 #4a2108,0 14px 22px rgba(40,15,0,.4)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .tiles{display:flex;gap:8px;margin:18px 0 22px;flex-wrap:wrap}
   .tile{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-family:"Lilita One",sans-serif;font-size:1.6rem;color:#fff;
         box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 5px 10px rgba(50,20,0,.3)}
@@ -116,7 +117,7 @@
   <div class="wrap">
     <div>
       <div class="brand"><img src="img/icon.png" alt="Word Wrath app icon" width="64" height="64"><span>by Jemo Apps</span></div>
-      <h1 class="display">Word Wrath</h1>
+      <h1 class="display">Word<span class="sr-only"> Wrath</span></h1>
       <div class="tiles" aria-hidden="true"><span class="tile t1">W</span><span class="tile t2">R</span><span class="tile t3">A</span><span class="tile t4">T</span><span class="tile t5">H</span></div>
       <p class="lede">The word search puzzle that never runs out. Swipe to find hidden words, chase combos and keep your streak alive.</p>
       <a class="cta" href="https://play.google.com/store/apps/details?id=com.jemoapps.wordwrath">
@@ -189,7 +190,7 @@
       <h2 class="display">Get in touch</h2>
       <p class="sub">Found a bug, have an idea for a new category, or just want to say hello? We read every message.</p>
       <div class="contact-grid">
-        <div><h3>Email</h3><p><a href="mailto:jemo.code@gmail.com?subject=Word%20Wrath">jemo.code@gmail.com</a></p></div>
+        <div><h3>Email</h3><p><a href="mailto:jemo.apps.company@gmail.com?subject=Word%20Wrath">jemo.apps.company@gmail.com</a></p></div>
         <div><h3>Rate &amp; review</h3><p>Enjoying the game? A <a href="https://play.google.com/store/apps/details?id=com.jemoapps.wordwrath&amp;showAllReviews=true">review on Google Play</a> helps a lot.</p></div>
         <div><h3>Privacy</h3><p>Read how we handle data in our <a href="privacy-policy.html">Privacy Policy</a>.</p></div>
       </div>
